@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "playeresp",
+  "version": "${version}",
+  "name": "PlayerESP",
+  "description": "Highlights nearby players with a configurable glowing outline, making them easy to spot through walls and in crowded areas.",
+  "authors": [
+    "CoderSoft"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/playeresp/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "org.codersoft.playeresp.client.PlayerespDataGenerator"
+    ],
+    "client": [
+      "org.codersoft.playeresp.client.PlayerespClient"
+    ],
+    "main": [
+      "org.codersoft.playeresp.Playeresp"
+    ]
+  },
+  "mixins": [
+    "playeresp.mixins.json",
+    {
+      "config": "playeresp.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
